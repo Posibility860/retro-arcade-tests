@@ -7,5 +7,5 @@ window.MP_FIREBASE = {
   databaseURL: 'https://macpan-9f79f-default-rtdb.firebaseio.com',
   projectId: 'macpan-9f79f',
   appId: '1:73672332016:web:3588307dd965f5d17f6835',
-  ownerUid: '',
+  ownerUid: 'fr6zB7TfDvZXd9sdSX2t2yBIfzy1',
 };
