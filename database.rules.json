@@ -1,7 +1,7 @@
 {
   "rules": {
-    ".read": "auth != null && auth.uid === 'fr6zB7TfDvZXd9sdSX2t2yBIfzy1'",
-    ".write": "auth != null && auth.uid === 'fr6zB7TfDvZXd9sdSX2t2yBIfzy1'",
+    ".read": "auth != null && auth.uid === 'PASTE_YOUR_OWNER_UID_HERE'",
+    ".write": "auth != null && auth.uid === 'PASTE_YOUR_OWNER_UID_HERE'",
 
     "config": { ".read": "auth != null" },
 

@@ -91,10 +91,10 @@ window.CATALOG = (() => {
       'Chomp Coin: the currency that does nothing. Buy yours today.',
       'One weird trick to dodge ghosts. Ghosts hate it.',
       'Local ghosts in your area want to meet you.',
-      'Torturers Credit: borrow lives at 49% APR.',
+      'Indie Credit: borrow lives at 49% APR.',
       'Mac-Pan Mobile: now you can lose on the go.',
       'Are you smarter than a ghost? Probably not. Take the quiz.',
-      'Torturers Pro: the same game, for more money.',
+      'Indie Pro: the same game, for more money.',
     ],
     loading: [
       'Reticulating pellets...', 'Ghosts are doing push-ups...', 'Calculating your disappointment...',

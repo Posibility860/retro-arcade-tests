@@ -1,4 +1,4 @@
-// Mac-Pan by Torturers LLC. Core game: mazes 1-9 and 9.1-9.9 layouts, ghosts, pellets, lives, XP.
+// Mac-Pan. Core game: mazes 1-9 and 9.1-9.9 layouts, ghosts, pellets, lives, XP.
 // Not built yet (later steps): shop, battle pass, Firebase/panel, hazards for mazes 4-9, boss, trailer pages.
 (() => {
 'use strict';
@@ -1015,7 +1015,7 @@ function drawTitle() {
   ctx.font = 'bold 76px ' + FONT; ctx.fillStyle = '#ffd400'; neon('#ffd400', 22);
   ctx.fillText('MAC-PAN', CW / 2, 200); noGlow();
   ctx.font = 'bold 20px ' + FONT; ctx.fillStyle = '#9bd1ff'; neon('#9bd1ff', 8);
-  ctx.fillText('by Torturers LLC', CW / 2, 262); noGlow();
+  ctx.fillText('by an indie developer', CW / 2, 262); noGlow();
   // wandering Mac
   const x = ((G.time * 90) % (CW + 120)) - 60; ctx.fillStyle = '#ffd400'; ctx.beginPath();
   const m = (Math.sin(G.time * 10) * 0.5 + 0.5) * 0.5 + 0.05; ctx.moveTo(x, 340); ctx.arc(x, 340, 22, m, Math.PI * 2 - m); ctx.closePath(); ctx.fill();

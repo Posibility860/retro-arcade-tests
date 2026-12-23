@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Torturers LLC - Early Access</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="pages.css">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Early Access</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="pages.css">
 <style>body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:20px}
 input{background:#0e0e1a;border:1px solid #444;color:var(--y);padding:12px;font:inherit;font-size:20px;letter-spacing:.15em;text-align:center}
 .err{color:#ff4d6d;min-height:24px;margin-top:14px;font-size:14px}.sec{display:none;width:min(620px,96vw)}.sec.on{display:block}
@@ -14,7 +14,7 @@ input{background:#0e0e1a;border:1px solid #444;color:var(--y);padding:12px;font:
 <div id="s-terms" class="sec"><h1>ACCEPTANCE PHRASE</h1><p style="color:var(--dim);font-size:13px">To continue, type your acceptance phrase.</p>
 <input id="phrase" autocomplete="off" spellcheck="false" placeholder="type here"><div id="rules"></div><br><button class="btn" id="acc" disabled>ACCEPT</button></div>
 
-<div class="foot">&copy; Torturers LLC. Support is not available.</div>
+<div class="foot">&copy; An indie developer. Support is not available.</div>
 <script src="firebase-config.js"></script><script src="cloud.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
@@ -53,10 +53,10 @@ var RULES=[
  ["At least 8 characters",function(s){return s.length>=8}],
  ["Include a number",function(s){return /\d/.test(s)}],
  ["Include a capital letter and a symbol",function(s){return /[A-Z]/.test(s)&&/[^A-Za-z0-9\s]/.test(s)}],
- ["Include the word \u201cTorturers\u201d",function(s){return /torturers/i.test(s)}],
+ ["Include the word \u201cindie\u201d",function(s){return /indie/i.test(s)}],
  ["Include the name of one of the four ghosts",function(s){var l=s.toLowerCase();return GH.some(function(g){return l.indexOf(g)>=0})}],
  ["Include today\u2019s date as MM/DD",function(s){return s.indexOf(mmdd())>=0}],
- ["Include your own name",function(s){ if(GATE.name) return s.toLowerCase().indexOf(GATE.name.toLowerCase())>=0; var skip=["Torturers","Thinky","Gawky","Bossy","Doze"]; return (s.match(/\b[A-Z][a-z]{2,}\b/g)||[]).some(function(w){return skip.indexOf(w)<0}); }],
+ ["Include your own name",function(s){ if(GATE.name) return s.toLowerCase().indexOf(GATE.name.toLowerCase())>=0; var skip=["Indie","Thinky","Gawky","Bossy","Doze"]; return (s.match(/\b[A-Z][a-z]{2,}\b/g)||[]).some(function(w){return skip.indexOf(w)<0}); }],
  ["Include \u201cchomp\u201d with every vowel capitalized",function(s){return s.indexOf("chOmp")>=0}],
  ["Include \u201cI accept\u201d spelled backwards",function(s){return s.toLowerCase().indexOf("tpecca i")>=0}]
 ];
