@@ -17,6 +17,10 @@
   .u{min-width:72px}
   .u b{display:block;font-size:clamp(34px,9vw,72px);font-weight:700;font-variant-numeric:tabular-nums}
   .u span{font-size:11px;letter-spacing:.25em;color:var(--dim);text-transform:uppercase}
+  .join{margin:26px auto 0;max-width:520px}
+  .join input{background:#0e0e1a;border:1px solid #444;color:var(--y);padding:11px;font:inherit;font-size:15px;text-align:center;width:220px}
+  .join button{background:var(--y);color:#000;border:0;padding:12px 20px;font:inherit;font-weight:700;letter-spacing:.12em;cursor:pointer;margin-left:6px}
+  #joined{color:#7dff6a;font-size:14px;line-height:1.6;display:none}
   .note{max-width:520px;font-size:13px;color:var(--dim);line-height:1.7}
   .note p{margin:.4em 0}
   .ctr{margin-top:34px;font-size:12px;color:var(--dim);letter-spacing:.08em}
@@ -44,6 +48,10 @@
     <p>Invited players will receive a key. Keys are nontransferable.</p>
     <p>No action is required at this time.</p>
   </div>
+  <form class="join" id="join" autocomplete="off">
+    <input id="jn" maxlength="40" placeholder="Your name" required><br><input id="je" type="email" maxlength="80" placeholder="Email address" required style="margin-top:8px"><br><button style="margin:10px 0 0">JOIN EARLY ACCESS LIST</button>
+  </form>
+  <div class="join" id="joined"></div>
 </div>
 
 <div id="live">
@@ -53,7 +61,7 @@
 <div class="foot">&copy; An indie developer. All rights reserved. Support is not available.</div>
 
 <script>
-// Launch moment. Monday 2026-12-28, 7:00 PM Eastern (= 00:00 UTC Dec 29). Change here if the plan changes.
+// Launch moment. Monday 2026-12-28, 12:00 PM Eastern (= 17:00 UTC). Change here if the plan changes.
 var LAUNCH = Date.parse("2026-12-28T17:00:00Z");
 var q = new URLSearchParams(location.search);
 if (q.get("t")) LAUNCH = Date.now() + (+q.get("t")) * 1000;   // test hook: ?t=10 = launches in 10 s
@@ -68,6 +76,13 @@ function tick(){
   document.getElementById("s").textContent = pad(s%60);
 }
 tick(); setInterval(tick, 500);
+
+(function(){
+  var f=document.getElementById("join"),j=document.getElementById("joined");
+  function done(n,e){ f.style.display="none"; j.style.display="block"; j.textContent="Thank you, "+n+". Your name has been added to the early access list. If you are selected, your key will be sent to "+e+". No further action is required."; }
+  try{ var n=localStorage.getItem("mp_joined"),em=localStorage.getItem("mp_joined_email"); if(n&&em) done(n,em); }catch(e){}
+  f.onsubmit=function(ev){ ev.preventDefault(); var n=document.getElementById("jn").value.trim().replace(/[<>]/g,""),em=document.getElementById("je").value.trim().replace(/[<>]/g,""); if(!n||!em) return; try{localStorage.setItem("mp_joined",n);localStorage.setItem("mp_joined_email",em)}catch(x){} done(n,em); };
+})();
 </script>
 </body>
 </html>
