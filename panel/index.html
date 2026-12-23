@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mac-Pan control panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--bg:#0d0f18;--card:#161a29;--line:#2a3050;--fg:#e4e7f5;--dim:#8b92b8;--y:#ffd400;--g:#5dd66a;--r:#ff5470}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:#0a0c14}
+header b{color:var(--y);letter-spacing:.08em}#dot{width:11px;height:11px;border-radius:50%;background:#555;display:inline-block;margin-right:6px}
+nav{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;color:var(--dim);padding:9px 14px;cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+nav button.on{color:var(--fg);border-color:var(--y)}
+main{padding:18px;max-width:980px}.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button.a,input,select{font:inherit;color:var(--fg);background:#0c0f1b;border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+button.a{cursor:pointer;background:#1d2340}button.a:hover{border-color:var(--y)}button.d{border-color:#6b2638;color:#ff9aab}
+input[type=number]{width:90px}input.wide{flex:1;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#0c0f1b;border:1px solid var(--line);border-radius:8px;padding:10px}.stat span{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat b{font-size:20px}
+#feed{max-height:340px;overflow:auto;font:12px ui-monospace,monospace}#feed div{padding:3px 0;border-bottom:1px solid #1d2238}
+.k{color:var(--y)}.dim{color:var(--dim)}.small{font-size:12px;color:var(--dim)}
+#gate{padding:40px 18px}.lbl{width:170px;color:var(--dim)}
+</style></head><body>
+<header><b>MAC-PAN</b><span class="dim">control panel</span><span style="flex:1"></span><span id="conn"><i id="dot"></i><span id="connT">offline</span></span><span id="who" class="small"></span><button class="a" id="out" style="display:none">Sign out</button></header>
+
+<div id="gate"><p>This panel is private. Sign in with your Google account.</p><button class="a" id="in">Sign in with Google</button><p class="small" id="mode"></p></div>
+
+<div id="app" style="display:none">
+<nav id="nav"><button data-t="live" class="on">Live</button><button data-t="player">Player</button><button data-t="shop">Shop &amp; pass</button><button data-t="rules">Rules &amp; ghosts</button><button data-t="boss">Boss</button><button data-t="settings">Settings</button></nav>
+<main>
+<section class="tab on" id="t-live">
+  <div class="card"><h3>Right now</h3><div class="grid" id="stats"></div></div>
+  <div class="card"><h3>Say something in the game</h3><div class="row"><input class="wide" id="sayT" maxlength="80" placeholder="Text shown at the bottom of his screen (80 chars)"><button class="a" id="sayB">Send</button></div><div class="row" id="sayPool"></div></div>
+  <div class="card"><h3>Events <button class="a" id="clrEv" style="float:right;padding:2px 8px">clear</button></h3><div id="feed"></div></div>
+</section>
+
+<section class="tab" id="t-player">
+  <div class="card"><h3>Progress</h3>
+    <div class="row"><span class="lbl">Give XP</span><input type="number" id="xpN" value="100"><button class="a" data-cmd="giveXP" data-in="xpN" data-key="n">Give</button></div>
+    <div class="row"><span class="lbl">Set level</span><input type="number" id="lvN" value="1"><button class="a" data-cmd="setLevel" data-in="lvN" data-key="n">Set</button></div>
+    <div class="row"><span class="lbl">Set lives (while playing)</span><input type="number" id="lifeN" value="3"><button class="a" data-cmd="setLives" data-in="lifeN" data-key="n">Set</button></div>
+    <div class="row"><span class="lbl">Send back to maze 1</span><button class="a d" data-cmd="sendBack">Send back now</button><span class="small">opens the shop. If he is between screens it happens when he next starts.</span></div>
+  </div>
+  <div class="card"><h3>Saved progress (what he resumes from)</h3><pre id="prog" class="small"></pre></div>
+</section>
+
+<section class="tab" id="t-shop">
+  <div class="card"><h3>Grant or revoke an item</h3>
+    <div class="row"><select id="itemSel"></select><button class="a" id="gGrant">Grant (he gets a gift popup)</button><button class="a d" id="gRevoke">Revoke</button></div>
+    <div class="row"><button class="a" id="gPrem">Grant Premium Pass</button><button class="a" id="gAllPrem">Grant all premium rewards</button><button class="a" id="gAds">Grant Remove Ads</button></div>
+    <div class="row"><button class="a d" id="gClear">Clear all grants and revokes</button></div>
+  </div>
+  <div class="card"><h3>Popups and ads</h3>
+    <div class="row"><span class="lbl">Popup every (seconds)</span><input type="number" id="popMin" value="120"> to <input type="number" id="popMax" value="300"><button class="a" id="popSave">Save</button></div>
+    <div class="row"><span class="lbl">Ad skip countdown (s)</span><input type="number" id="adSkip" value="5"><button class="a" id="adSave">Save</button></div>
+    <div class="row"><label><input type="checkbox" id="silent"> Silent grants (no gift popup)</label></div>
+  </div>
+  <div class="card"><h3>Current grants</h3><pre id="grantsNow" class="small"></pre></div>
+</section>
+
+<section class="tab" id="t-rules">
+  <div class="card"><h3>Ghost behavior</h3>
+    <div class="row"><span class="lbl">Gawky mode</span><button class="a" data-cmd="gawky" data-fixed="A" data-key="mode">Force A</button><button class="a" data-cmd="gawky" data-fixed="B" data-key="mode">Force B</button></div>
+    <div class="row"><span class="lbl">Bossy one-time lunge</span><span id="lungeS" class="small"></span><button class="a" data-cmd="rearmLunge">Re-arm</button></div>
+    <div class="row"><span class="lbl">Thinky's memory</span><span id="brainS" class="small"></span><button class="a d" id="wipeBrain">Wipe</button></div>
+  </div>
+  <div class="card"><h3>Tuning (applies live)</h3><div id="tune"></div><p class="small">Empty a box and press Reset to return that value to its default.</p></div>
+  <div class="card"><h3>Lives</h3><div class="row"><span class="lbl">Max lives</span><input type="number" id="maxL" value="9"><button class="a" id="maxLB">Save</button></div></div>
+</section>
+
+<section class="tab" id="t-boss">
+  <div class="card"><h3>Jump to a stage</h3><div class="row"><button class="a" data-cmd="boss" data-fixed="1" data-key="stage">Stage 1: dodge box</button><button class="a" data-cmd="boss" data-fixed="2" data-key="stage">Stage 2: bullet hell</button><button class="a" data-cmd="boss" data-fixed="3" data-key="stage">Stage 3: the win</button></div><p class="small">Works any time, mid-maze included.</p></div>
+  <div class="card"><h3>Fight settings</h3>
+    <div class="row"><span class="lbl">Cost of a hit (lives)</span><input type="number" id="bHit" value="1" min="1"></div>
+    <div class="row"><span class="lbl">Invulnerability (s)</span><input type="number" id="bInv" value="1.5" step="0.1"></div>
+    <div class="row"><span class="lbl">Dodge round length (s)</span><input type="number" id="bRound" value="8"></div>
+    <div class="row"><span class="lbl">Attack speed (1 = normal)</span><input type="number" id="bSpeed" value="1" step="0.1"></div>
+    <div class="row"><span class="lbl">Hidden health (stage 2 hits)</span><input type="number" id="bHP" value="40"></div>
+    <div class="row"><span class="lbl">Talk frequency (1 = normal)</span><input type="number" id="bTalk" value="1" step="0.1"></div>
+    <div class="row"><span class="lbl">Fake best time on win screen</span><input id="bBest" placeholder="e.g. 14:02 (leave empty for none)"></div>
+    <div class="row"><span class="lbl">Patterns (stage 1)</span><label><input type="checkbox" class="bp" data-p="rain" checked> rain</label><label><input type="checkbox" class="bp" data-p="laser" checked> laser</label><label><input type="checkbox" class="bp" data-p="turret" checked> turrets</label><label><input type="checkbox" class="bp" data-p="parade" checked> ghosts</label><label><input type="checkbox" class="bp" data-p="coin" checked> coins</label></div>
+    <div class="row"><button class="a" id="bSave">Save fight settings</button></div>
+  </div>
+  <div class="card"><h3>Personal lines (inside jokes)</h3><p class="small">One per line. Empty by default. The boss mixes these in about 1 line in 5. Nothing is stored in the public game files.</p><textarea id="bPers" rows="6" style="width:100%;font:inherit;background:#0c0f1b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea><div class="row"><button class="a" id="bPersSave">Save lines</button></div></div>
+</section>
+
+<section class="tab" id="t-settings">
+  <div class="card"><h3>Your account</h3><p>Your user ID (paste into <code>database.rules.json</code> and <code>firebase-config.js</code>):</p><div class="row"><input class="wide" id="uid" readonly><button class="a" id="cpUid">Copy</button></div><p class="small" id="modeS"></p></div>
+  <div class="card"><h3>Launch gate and counter</h3>
+    <div class="row"><span class="lbl">Loading bar pass odds (0 to 1)</span><input type="number" id="gOdds" value="0.5" step="0.05" min="0" max="1"></div>
+    <div class="row"><label><input type="checkbox" id="gForce"> Force the loading bar to pass</label></div>
+    <div class="row"><span class="lbl">His name for rule 7</span><input id="gName" placeholder="leave empty to accept any capitalized name"></div>
+    <div class="row"><span class="lbl">Banner when he first loses a life</span><input class="wide" id="gBanner" maxlength="80" placeholder="e.g. Congratulations. You're number 10."></div>
+    <div class="row"><button class="a" id="gSave">Save</button></div></div>
+  <div class="card"><h3>Danger</h3><div class="row"><button class="a d" id="wipeAll">Wipe saved progress in the cloud</button><span class="small">He starts fresh the next time he loads, if his browser storage is also cleared.</span></div></div>
+</section>
+</main></div>
+
+<script src="../firebase-config.js"></script><script src="../cloud.js"></script><script src="../items.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DEFAULTS = { macSpeed: 6.5, ghostSpeed: 5.8, gawkySpeed: 5.7, dozeSpeed: 5.4, bossyChaseMult: 1.3, bossyLungeMult: 2.0, bossyLeash: 1.0, frightSpeed: 3.4, powerTime: 6, stunTime: 1.0, learnRate: 1.0, fruitStay: 9 };
+const LINES = ["You're doing great.", "Have you tried not dying?", "Thinky is learning your turns.", "Bossy remembers.", "Nice try.", "The developer sees you."];
+let cfg = {}, status = null, grants = {}, prog = null, evCount = 0;
+
+// ---- sign-in ----
+$('#mode').textContent = Cloud.mode === 'local' ? 'Test mode: Firebase is not configured yet, so this panel talks to the game in the same browser only.' : '';
+$('#in').onclick = () => Cloud.signInGoogle().catch(e => alert('Sign-in failed: ' + (e.message || e)));
+$('#out').onclick = () => Cloud.signOut();
+Cloud.onAuth((u) => {
+  const ok = !!u && (!Cloud.ownerUid || /PASTE|YOUR_/.test(Cloud.ownerUid) || Cloud.uid === Cloud.ownerUid || Cloud.mode === 'local');
+  $('#gate').style.display = u ? 'none' : 'block'; $('#app').style.display = u ? 'block' : 'none'; $('#out').style.display = u ? '' : 'none';
+  $('#who').textContent = u ? (u.email || '') : '';
+  if (u) { $('#uid').value = Cloud.uid || ''; $('#modeS').textContent = 'Backend: ' + Cloud.mode; if (!started) startPanel(); }
+});
+Cloud.initAuth();
+$('#cpUid').onclick = () => { $('#uid').select(); document.execCommand('copy'); };
+
+// ---- nav ----
+$$('#nav button').forEach(b => b.onclick = () => { $$('#nav button').forEach(x => x.classList.toggle('on', x === b)); $$('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + b.dataset.t)); });
+
+// ---- commands ----
+const send = (c) => Cloud.push('live/cmd', Object.assign({ t: Date.now() }, c));
+$$('[data-cmd]').forEach(b => b.onclick = () => {
+  const c = { type: b.dataset.cmd };
+  if (b.dataset.in) c[b.dataset.key] = +$('#' + b.dataset.in).value;
+  if (b.dataset.fixed) c[b.dataset.key] = b.dataset.fixed;
+  if (c.type === 'sendBack' && !confirm('Send him back to maze 1?')) return;
+  send(c);
+});
+$('#sayB').onclick = () => { const t = $('#sayT').value.trim(); if (t) { send({ type: 'say', text: t }); $('#sayT').value = ''; } };
+$('#sayPool').innerHTML = LINES.map(l => `<button class="a" style="font-size:12px">${l}</button>`).join('');
+$$('#sayPool button').forEach(b => b.onclick = () => { $('#sayT').value = b.textContent; });
+$('#wipeBrain').onclick = () => { if (confirm('Wipe Thinky\'s memory?')) { send({ type: 'wipeBrain' }); Cloud.remove('brain'); } };
+
+// ---- shop ----
+const sel = $('#itemSel');
+sel.innerHTML = CATALOG.pass.map(t => `<option value="${t.free.id}">Tier ${t.tier} free: ${t.free.name}</option><option value="${t.prem.id}">Tier ${t.tier} premium: ${t.prem.name}</option>`).join('');
+const setGrant = (id, v) => Cloud.update('player/grants', { [id]: v });
+$('#gGrant').onclick = () => setGrant(sel.value, true);
+$('#gRevoke').onclick = () => setGrant(sel.value, false);
+$('#gPrem').onclick = () => setGrant('premiumpass', true);
+$('#gAds').onclick = () => setGrant('removeads', true);
+$('#gAllPrem').onclick = () => { const o = {}; CATALOG.pass.forEach(t => o[t.prem.id] = true); Cloud.update('player/grants', o); };
+$('#gClear').onclick = () => { if (confirm('Clear every grant and revoke? (He keeps nothing granted afterwards.)')) Cloud.remove('player/grants'); };
+$('#popSave').onclick = () => Cloud.update('config/shop', { popupMin: +$('#popMin').value, popupMax: +$('#popMax').value });
+$('#adSave').onclick = () => Cloud.update('config/shop', { adSkipSeconds: +$('#adSkip').value });
+$('#silent').onchange = (e) => Cloud.set('config/silentGrants', e.target.checked);
+
+// ---- rules ----
+$('#tune').innerHTML = Object.keys(DEFAULTS).map(k => `<div class="row"><span class="lbl">${k}</span><input type="number" step="0.1" data-tk="${k}" placeholder="${DEFAULTS[k]}"><button class="a" data-ts="${k}">Set</button><button class="a" data-tr="${k}">Reset</button></div>`).join('');
+$$('[data-ts]').forEach(b => b.onclick = () => { const v = $(`[data-tk=${b.dataset.ts}]`).value; if (v !== '') Cloud.update('config/tuning', { [b.dataset.ts]: +v }); });
+$$('[data-tr]').forEach(b => b.onclick = () => { Cloud.remove('config/tuning/' + b.dataset.tr); $(`[data-tk=${b.dataset.tr}]`).value = ''; alert('Reset saved. It takes effect the next time he loads the game.'); });
+$('#maxLB').onclick = () => Cloud.set('config/maxLives', +$('#maxL').value);
+$('#wipeAll').onclick = () => { if (confirm('Wipe his saved progress in the cloud?')) { Cloud.remove('player/progress'); Cloud.remove('brain'); Cloud.set('flags/bossyLunge', false); } };
+
+
+$('#gSave').onclick = () => { Cloud.set('config/gate', { passOdds: +$('#gOdds').value, forcePass: $('#gForce').checked, name: $('#gName').value.trim() }); Cloud.set('config/counterBanner', $('#gBanner').value.trim()); };
+// ---- boss ----
+$('#bSave').onclick = () => { const pats = {}; $$('.bp').forEach(c => pats[c.dataset.p] = c.checked); Cloud.set('config/boss', Object.assign({}, cfg.boss || {}, { hitCost: +$('#bHit').value, invuln: +$('#bInv').value, roundLen: +$('#bRound').value, speed: +$('#bSpeed').value, hiddenHP: +$('#bHP').value, talkFreq: +$('#bTalk').value, fakeBest: $('#bBest').value.trim(), patterns: pats })); };
+$('#bPersSave').onclick = () => Cloud.set('config/boss/personal', $('#bPers').value.split('\n').map(s => s.trim()).filter(Boolean));
+
+// ---- live data ----
+let started = false;
+const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 60 ? s + 's ago' : s < 3600 ? Math.round(s / 60) + 'm ago' : Math.round(s / 3600) + 'h ago'; };
+const MAZE = (i) => i < 9 ? 'Maze ' + (i + 1) : i < 18 ? 'Maze 9.' + (i - 8) : 'Boss';
+function stat(l, v) { return `<div class="stat"><span>${l}</span><b>${v}</b></div>`; }
+function drawStats() {
+  const on = status && status.online && Date.now() - status.t < 15000;
+  $('#dot').style.background = on ? 'var(--g)' : '#555'; $('#connT').textContent = on ? 'Player is online' : (status ? 'last seen ' + ago(status.t) : 'never seen');
+  const s = status || {};
+  $('#stats').innerHTML = stat('Where', s.idx != null ? MAZE(s.idx) : '-') + stat('Mode', s.mode || '-') + stat('Lives', s.lives != null ? s.lives + (s.ninths ? ' + ' + s.ninths + '/9' : '') : '-') + stat('Level', s.level || '-') +
+    stat('Pellets left', s.total != null ? s.total : '-') + stat('Gawky mode', s.gawky || '-') + stat('Shop open', s.shop ? 'yes' : 'no');
+}
+function startPanel() {
+  started = true;
+  Cloud.on('live/status', (v) => { status = v; drawStats(); });
+  setInterval(drawStats, 1000);
+  Cloud.on('player/progress', (v) => { prog = v; $('#prog').textContent = JSON.stringify(v, null, 2); });
+  Cloud.on('player/grants', (v) => { grants = v || {}; $('#grantsNow').textContent = Object.keys(grants).map(k => k + ': ' + (grants[k] ? 'granted' : 'revoked')).join('\n') || '(none)'; });
+  Cloud.on('config', (v) => { cfg = v || {}; $('#silent').checked = !!cfg.silentGrants; if (cfg.maxLives) $('#maxL').value = cfg.maxLives; const t = cfg.tuning || {}; $$('[data-tk]').forEach(i => { if (t[i.dataset.tk] != null) i.value = t[i.dataset.tk]; }); const s = cfg.shop || {}; if (s.popupMin) $('#popMin').value = s.popupMin; if (s.popupMax) $('#popMax').value = s.popupMax; if (s.adSkipSeconds) $('#adSkip').value = s.adSkipSeconds; });
+  Cloud.on('config/gate', (g) => { g = g || {}; if (g.passOdds != null) $('#gOdds').value = g.passOdds; $('#gForce').checked = !!g.forcePass; $('#gName').value = g.name || ''; });
+  Cloud.on('config/counterBanner', (v) => { if (document.activeElement !== $('#gBanner')) $('#gBanner').value = v || ''; });
+  Cloud.on('config/boss', (b) => { b = b || {}; if (b.hitCost) $('#bHit').value = b.hitCost; if (b.invuln) $('#bInv').value = b.invuln; if (b.roundLen) $('#bRound').value = b.roundLen; if (b.speed) $('#bSpeed').value = b.speed; if (b.hiddenHP) $('#bHP').value = b.hiddenHP; if (b.talkFreq) $('#bTalk').value = b.talkFreq; if (b.fakeBest != null) $('#bBest').value = b.fakeBest; if (b.personal && document.activeElement !== $('#bPers')) $('#bPers').value = [].concat(Object.values(b.personal)).join('\n'); if (b.patterns) $$('.bp').forEach(c => c.checked = b.patterns[c.dataset.p] !== false); });
+  Cloud.on('flags/bossyLunge', (v) => { $('#lungeS').textContent = v ? 'already used (never again)' : 'ready (will happen once)'; });
+  Cloud.on('brain', (v) => { $('#brainS').textContent = v && v.n ? v.n + ' turns remembered' : 'empty'; });
+  Cloud.onChildAdded('live/events', (id, e) => {
+    const f = $('#feed'), d = document.createElement('div'); const { t, k, ...rest } = e;
+    d.innerHTML = `<span class="dim">${new Date(t).toLocaleTimeString()}</span> <span class="k">${k}</span> <span class="dim">${Object.keys(rest).map(x => x + '=' + rest[x]).join(' ')}</span>`;
+    f.prepend(d); while (f.children.length > 120) f.lastChild.remove();
+  }, 60);
+  $('#clrEv').onclick = () => { Cloud.remove('live/events'); $('#feed').innerHTML = ''; };
+}
+</script></body></html>

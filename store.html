@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MAC-PAN on Torturers Store</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="pages.css">
+<style>
+.hero{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px}.cap{flex:1 1 440px;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#1a1a3e,#07070d);border:1px solid var(--line);position:relative;overflow:hidden}
+.side{flex:1 1 260px}.rate{color:#7dff6a;font-weight:700}.price{font-size:22px;margin:14px 0 4px}.fine{font-size:11px;color:var(--dim)}
+.rev{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin:10px 0}.rev b{color:var(--y)}.rev small{color:var(--dim);display:block;margin-top:6px}
+.up{color:#7dff6a}table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--dim);width:130px}
+#msg{height:22px;color:#ff8da1;font-size:13px;margin-top:10px}
+</style></head><body>
+<div class="nav"><b>TORTURERS STORE</b><span>Featured</span><span>New</span><span>Free to play*</span><span style="flex:1"></span><span>Cart (0)</span></div>
+<div class="wrap">
+<h1>MAC-PAN: A Classic Reimagined. Eat. Dodge. Suffer.</h1>
+<div class="hero"><div class="cap"><canvas id="cv" width="640" height="360" style="width:100%;height:100%"></canvas></div>
+<div class="side">
+ <div><span class="tag">Arcade</span><span class="tag">Difficult</span><span class="tag">Free to Play*</span><span class="tag">Retro</span><span class="tag">Singleplayer</span></div>
+ <p class="fine">Developer: Torturers LLC &nbsp;|&nbsp; Publisher: Torturers LLC &nbsp;|&nbsp; Early access</p>
+ <p>Recent reviews: <span class="rate">Overwhelmingly Positive</span> (1 review)</p>
+ <div class="price">Free to Play*</div><div class="fine">*Not free.</div><br>
+ <button class="btn" id="wish">ADD TO WISHLIST</button> <a class="btn alt" href="enter.html">PLAY (INVITE ONLY)</a>
+ <div id="msg"></div>
+</div></div>
+
+<h2>About this game</h2>
+<p>You are a small yellow circle. There are dots. There are also ghosts. We have made some changes. You will not be told what they are.</p>
+<p>Mac-Pan is a loving tribute to a game you already know how to play. Everything you know will help you. Almost.</p>
+
+<h2>System requirements</h2>
+<table><tr><td>Minimum</td><td>A keyboard.</td></tr><tr><td>Recommended</td><td>Masochism and self hatred.</td></tr><tr><td>Storage</td><td>Not much. We keep your progress anyway.</td></tr><tr><td>Notes</td><td>Support is not available. Please do not contact support.</td></tr></table>
+
+<h2>Customer reviews</h2>
+<div class="rev"><b class="up">Recommended</b> &nbsp; <b>pellet_enjoyer</b><br>I have played for 400 hours and I am still in the first few mazes. This is my favorite game. Please send help.<small>1 person found this helpful</small></div>
+<div class="rev"><b class="up">Recommended</b> &nbsp; <b>dot_collector_88</b><br>The ghosts learn. I did not know a ghost could learn. I am now being studied by a ghost.<small>0 people found this helpful</small></div>
+<div class="rev"><b class="up">Recommended</b> &nbsp; <b>quiet_one</b><br>The shop popup has a close button. I have not found it yet. Five stars.<small>12 people found this funny</small></div>
+<div class="rev"><b class="up">Recommended</b> &nbsp; <b>not_a_bot_7</b><br>Great game. The developer replied to my message within one to three business years.<small>3 people found this funny</small></div>
+<div class="foot">&copy; Torturers LLC. All rights reserved. Support is not available.</div>
+</div>
+<script>
+var m=document.getElementById("msg");
+document.getElementById("wish").onclick=function(){m.textContent="Wishlist full. Try again later."};
+// hero art: Mac chasing dots from ghosts
+var c=document.getElementById("cv"),x=c.getContext("2d"),t=0;
+function f(){t+=0.016;x.clearRect(0,0,640,360);
+ for(var i=0;i<16;i++){x.fillStyle="#ffe9b0";if((i*36+40)>((t*90)%700)-40)x.fillRect(i*36+40,178,6,6);}
+ var mx=((t*90)%700)-40;x.fillStyle="#ffd400";var m=0.1+Math.abs(Math.sin(t*10))*0.45;x.beginPath();x.moveTo(mx,180);x.arc(mx,180,26,m,Math.PI*2-m);x.fill();
+ var cols=["#ff3b3b","#4da3ff","#ff9a1f","#a7adb5"];
+ for(var g=0;g<4;g++){var gx=mx-90-g*60+Math.sin(t*4+g)*4;x.fillStyle=cols[g];x.beginPath();x.arc(gx,178,22,Math.PI,0);x.lineTo(gx+22,204);x.lineTo(gx-22,204);x.fill();x.fillStyle="#fff";x.fillRect(gx-12,170,9,11);x.fillRect(gx+3,170,9,11);}
+ x.fillStyle="#ffd400";x.font="bold 34px Courier New";x.textAlign="center";x.fillText("MAC-PAN",320,70);
+ requestAnimationFrame(f);}f();
+</script></body></html>

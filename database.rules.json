@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === 'PASTE_YOUR_OWNER_UID_HERE'",
+    ".write": "auth != null && auth.uid === 'PASTE_YOUR_OWNER_UID_HERE'",
+
+    "config": { ".read": "auth != null" },
+
+    "player": {
+      "progress": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['idx', 'lives', 'level'])",
+        "idx": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 17" },
+        "lives": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99" },
+        "level": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000" },
+        "xp": { ".validate": "newData.isNumber()" },
+        "ninths": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9" },
+        "inrun": { ".validate": "newData.isBoolean()" },
+        "$other": { ".validate": false }
+      },
+      "grants": { ".read": "auth != null" }
+    },
+
+    "brain": { ".read": "auth != null", ".write": "auth != null" },
+    "flags": {
+      ".read": "auth != null",
+      "bossyLunge": { ".write": "auth != null", ".validate": "newData.isBoolean()" }
+    },
+
+    "live": {
+      "events": {
+        ".write": "auth != null",
+        "$id": { ".validate": "newData.hasChildren(['t', 'k']) && newData.child('k').isString() && newData.child('k').val().length < 40" }
+      },
+      "status": { ".write": "auth != null" },
+      "say": { ".read": "auth != null" },
+      "cmd": { ".read": "auth != null" }
+    }
+  }
+}
