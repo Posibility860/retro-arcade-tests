@@ -10,6 +10,13 @@ MAC-PAN is a loving tribute to a game you already know how to play. Everything y
 
 The game is a single static site: no install, no account, no launcher. Open it in a desktop browser with a keyboard.
 
+## Links
+
+- [Website](https://posibility860.github.io/retro-arcade-tests/)
+- [Trailer](https://posibility860.github.io/retro-arcade-tests/trailer.html)
+- [Store page](https://posibility860.github.io/retro-arcade-tests/store.html)
+- [Patch notes](https://posibility860.github.io/retro-arcade-tests/patches.html)
+
 ## Status
 
 Early access, invite only. Keys are issued individually and are nontransferable. If you do not have a key, you cannot play yet. Please do not ask for one.
