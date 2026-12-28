@@ -8,5 +8,5 @@ window.MP_FIREBASE = {
   projectId: 'YOUR_PROJECT',
   appId: 'YOUR_APP_ID',
   // Your own Google account's user id. The panel shows it in Settings after you sign in once.
-  ownerUid: '',
+  ownerUid: 'local-owner',
 };
