@@ -8,5 +8,5 @@ window.MP_FIREBASE = {
   projectId: 'macpan-9f79f',
   appId: '1:73672332016:web:3588307dd965f5d17f6835',
   // Your own Google account's user id. The panel shows it in Settings after you sign in once.
-  ownerUid: 'local-owner',
+  ownerUid: 'fr6zB7TfDvZXd9sdSX2t2yBIfzy1',
 };
